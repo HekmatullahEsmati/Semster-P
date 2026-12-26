@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbench – Jobs in Afghanistan</title>
+  <script>
+    // Set the theme before the page paints, so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('workbench:theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'black') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/" aria-label="Workbench home">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="16" height="16" rx="1"/><rect x="5" y="5" width="16" height="16" rx="1" transform="rotate(45 13 13)"/></g></svg>
+        Workbench
+      </a>
+      <nav aria-label="Sections">
+        <button data-view="browse" aria-current="true">Find jobs</button>
+        <button data-view="saved">Saved (<span id="savedCount">0</span>)</button>
+      </nav>
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button data-theme="light" aria-pressed="false">Light</button>
+        <button data-theme="black" aria-pressed="false">Black</button>
+      </div>
+      <a class="login-link" href="admin.html">Admin login</a>
+    </div>
+  </header>
+
+  <section id="browse">
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Jobs across Afghanistan</span>
+        <h1>Find work that moves you forward.</h1>
+        <p>Browse open roles in Kabul, Herat, Mazar-i-Sharif, Kandahar and beyond. Save the ones you like and apply in a minute.</p>
+        <div class="stats">
+          <div class="stat"><strong id="statJobs">–</strong><span>open roles</span></div>
+          <div class="stat"><strong id="statCities">–</strong><span>cities</span></div>
+          <div class="stat"><strong id="statCompanies">–</strong><span>employers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filters-card">
+        <input id="q" type="search" placeholder="Job title, skill or company" aria-label="Search jobs">
+        <select id="category" aria-label="Category"><option value="">All categories</option></select>
+        <select id="type" aria-label="Job type">
+          <option value="">Any type</option><option>Full-time</option><option>Part-time</option><option>Contract</option>
+        </select>
+        <select id="location" aria-label="Location"><option value="">Any location</option></select>
+      </div>
+    </div>
+
+    <main class="page">
+      <div class="columns">
+        <div>
+          <p class="count" id="count" aria-live="polite">Loading jobs…</p>
+          <div class="list" id="list">
+            <div class="job skeleton"></div><div class="job skeleton"></div><div class="job skeleton"></div><div class="job skeleton"></div>
+          </div>
+        </div>
+        <div id="detail"></div>
+      </div>
+    </main>
+  </section>
+
+  <section id="saved" hidden>
+    <main class="page">
+      <h2 class="section-title">Saved jobs</h2>
+      <div class="list" id="savedList"></div>
+    </main>
+  </section>
+
+  <dialog id="applyDialog">
+    <form id="applyForm" novalidate>
+      <h2 id="applyTitle"></h2>
+      <div class="field"><label for="aName">Full name</label><input id="aName" required></div>
+      <div class="field"><label for="aEmail">Email</label><input id="aEmail" type="email" required></div>
+      <div class="field"><label for="aCv">Your CV</label><input id="aCv" type="file" accept=".pdf,.doc,.docx" required><p class="hint">PDF, DOC or DOCX, up to 5 MB.</p></div>
+      <div class="field"><label for="aNote">Short note</label><textarea id="aNote" rows="3" maxlength="2000" placeholder="Why are you applying for this job?"></textarea></div>
+      <p class="error" id="applyError" role="alert"></p>
+      <div class="row">
+        <button class="btn" type="submit">Send application</button>
+        <button class="btn alt" type="button" id="applyCancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">© Workbench · Jobs in Afghanistan</footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

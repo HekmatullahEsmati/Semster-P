@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Accepted list – Workbench</title>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('workbench:theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'black') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-list="accepted">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/" aria-label="Workbench home">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="16" height="16" rx="1"/><rect x="5" y="5" width="16" height="16" rx="1" transform="rotate(45 13 13)"/></g></svg>
+        Workbench <span class="meta" style="display:inline;margin-left:4px">Admin</span>
+      </a>
+      <a class="top-link" href="/">← Back to site</a>
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button data-theme="light" aria-pressed="false">Light</button>
+        <button data-theme="black" aria-pressed="false">Black</button>
+      </div>
+      <button class="btn alt sm" id="logoutBtn" hidden>Log out</button>
+    </div>
+  </header>
+
+  <section id="login" hidden>
+    <main class="page">
+      <form class="card login-card" id="loginForm" novalidate>
+        <h2>Admin login</h2>
+        <p class="sub">Sign in to see who applied for each job.</p>
+        <div class="field"><label for="user">Username</label><input id="user" autocomplete="off" required></div>
+        <div class="field"><label for="pass">Password</label><input id="pass" type="password" autocomplete="new-password" required></div>
+        <p class="error" id="loginError" role="alert"></p>
+        <button class="btn" type="submit" style="width:100%">Log in</button>
+      </form>
+    </main>
+  </section>
+
+  <section id="dash" hidden>
+    <main class="page">
+      <div class="admin-head">
+        <div><h2>Accepted applicants</h2><p id="welcome"></p></div>
+        <div class="cv-actions">
+          <a class="btn alt" href="admin.html">← All applications</a>
+          <a class="btn alt" href="rejected.html">Rejected list</a>
+        </div>
+      </div>
+      <div class="admin-filters">
+        <select id="jobFilter" aria-label="Filter by job"><option value="">All jobs</option></select>
+        <input id="search" type="search" placeholder="Search applicant name or email" aria-label="Search applicants">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Applicant</th><th>Job</th><th>Applied</th><th>Note</th><th>CV</th><th>Decision</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>
